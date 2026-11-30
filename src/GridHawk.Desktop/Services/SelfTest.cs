@@ -118,7 +118,7 @@ public static class SelfTest
             Same(Eval("=IFERROR(1/0,\"none\")"), "none", "=IFERROR");
             Expect(Values.Show(1234.5, NumFmt.Currency) == "$1,234.50" && Values.Show(-3.2, NumFmt.Currency) == "-$3.20", "currency format");
             Expect(Values.Show(0.256, NumFmt.Percent) == "26%" && Values.Show(1234.56, NumFmt.Integer) == "1,235", "percent and number formats");
-            Expect(Values.Show(46000, NumFmt.Date) == DateTime.FromOADate(46000).ToString("M/d/yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US")), "date format");
+            Expect(Values.Show(46000.0, NumFmt.Date) == DateTime.FromOADate(46000).ToString("M/d/yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US")), "date format");
             Expect(Values.General(1.0 / 3) == "0.3333333333" && Values.General(42) == "42", "General format");
         });
 
